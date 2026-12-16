@@ -10,7 +10,9 @@
 #include <stdint.h>
 
 #define SHELL_THREAD_STACK_SIZE 1536U
+#ifndef SHELL_THREAD_PRIORITY
 #define SHELL_THREAD_PRIORITY 11U
+#endif
 
 static TX_THREAD shell_thread;
 static UCHAR shell_thread_stack[SHELL_THREAD_STACK_SIZE];

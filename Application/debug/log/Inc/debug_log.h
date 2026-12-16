@@ -13,9 +13,14 @@
 #if LOG_MSG_SIZE > 64U
 #error "LOG_MSG_SIZE cannot exceed 64 bytes (ThreadX queue message limit)"
 #endif
+// Queue depth and priority can be set by the project (-D): a log thread below the application needs a deeper queue.
+#ifndef LOG_QUEUE_DEPTH
 #define LOG_QUEUE_DEPTH 16U
+#endif
 #define LOG_THREAD_STACK_SIZE 2048U
+#ifndef LOG_THREAD_PRIORITY
 #define LOG_THREAD_PRIORITY 10U
+#endif
 
 #define DEBUG_LOG_LEVEL_DBG (1U << 0)
 #define DEBUG_LOG_LEVEL_INFO (1U << 1)
@@ -28,6 +33,8 @@ UINT debug_log_init(VOID* memory_ptr);
 int debug_log_printf(const char* fmt, ...);
 int debug_log_vprintf(const char* fmt, va_list ap);
 void debug_log_flush(void);
+// Lines lost since boot because the queue was full.
+uint32_t debug_log_dropped(void);
 
 uint8_t debug_log_level_get_mask(void);
 void debug_log_level_set_mask(uint8_t mask);
