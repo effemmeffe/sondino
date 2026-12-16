@@ -133,6 +133,11 @@ int debug_log_printf(const char* fmt, ...)
     return ret;
 }
 
+uint32_t debug_log_dropped(void)
+{
+    return (uint32_t) log_dropped_count;
+}
+
 uint8_t debug_log_level_get_mask(void)
 {
     return log_level_mask;
